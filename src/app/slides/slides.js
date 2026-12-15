@@ -87,9 +87,9 @@ function themeMermaidSource(el, source) {
   const cr = (x, y) => `M${x - 12} ${y}H${x + 12}M${x} ${y - 12}V${y + 12}`;
   const frame =
     `<svg class="kong-frame" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">` +
-    `<path d="M${f} 0V${H}M${fx} 0V${H}M0 ${f}H${W}M0 ${fyb}H${W}"/>` +
+    `<path d="M${f} -3000V${H + 3000}M${fx} -3000V${H + 3000}M-3000 ${f}H${W + 3000}M-3000 ${fyb}H${W + 3000}"/>` +
     `<path class="cross" d="${[cr(f, f), cr(fx, f), cr(f, fyb), cr(fx, fyb)].join("")}"/>` +
-    `<path class="tl" d="M70 207H1103M70 649H1103M0 895H1103M1103 68V1012M393 895V1012M398 68V207"/>` +
+    `<path class="tl" d="M70 207H1103M70 649H1103M-3000 895H1103M1103 68V1012M393 895V1012M398 68V207"/>` +
     `<path class="tl cross" d="${[cr(398, 68), cr(398, 207), cr(1103, 68), cr(1103, 207), cr(1103, 649), cr(70, 895), cr(393, 895), cr(1103, 895), cr(393, 1012), cr(1103, 1012)].join("")}"/></svg>` +
     '<div class="kong-title-logo"><svg viewBox="0 0 153 137"><use href="#kong-logo"/></svg>Kong</div>' +
     '<div class="kong-footer"><span class="k-tag">AI CONNECTIVITY</span><span>© Kong Inc.</span><span class="k-conf">CONFIDENTIAL</span></div>';
