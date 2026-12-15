@@ -670,3 +670,74 @@ html, body { background: var(--bg); }
   max-width: 1560px;
   color: var(--fg);
 }
+
+
+/* TITLE LAYOUT (template slide 1) -------------------------------------------
+   <!-- .slide: class="layout-title" -->
+   # Presentation title
+   ## Kong Konnect                     (first word is tinted lime)
+   The Unified API and AI Platform     (first paragraph = tagline)
+   <p class="meta">JAN 2026 | Speaker Name</p>   (date | speaker)
+   Replace assets/title-art.svg with the template's 3D render to match exactly.
+   ------------------------------------------------------------------------ */
+.kong-title-logo, .kong-frame .tl { display: none; }
+.reveal .slides section.layout-title {
+  padding: 0;
+  justify-content: flex-start;
+}
+.reveal .slides section.layout-title::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 68px;
+  background: url("./assets/title-art.svg") center / cover no-repeat;
+  z-index: 0;
+}
+.reveal .slides section.layout-title::after {       /* translucent title panel */
+  content: "";
+  position: absolute;
+  left: 70px; top: 207px; width: 1033px; height: 442px;
+  background: rgba(245, 246, 245, .86);
+  z-index: 0;
+}
+.reveal .slides section.layout-title > * { position: absolute; z-index: 1; margin: 0; }
+.reveal .slides section.layout-title .kong-chrome { position: absolute; z-index: 1; inset: 0; }
+.layout-title .kong-frame .tl { display: inline; }
+.layout-title .kong-title-logo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: absolute;
+  left: 70px; top: 68px; width: 328px; height: 139px;
+  box-sizing: border-box;
+  padding: 0 34px;
+  background: var(--fill);
+  color: var(--logo);
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.layout-title .kong-title-logo svg { width: 90px; height: 80px; fill: currentColor; flex: none; }
+
+.reveal .slides section.layout-title h1 {
+  left: 108px; top: 207px; width: 960px; height: 442px;
+  display: flex; align-items: center;
+  font-size: 130px; line-height: 1.35; letter-spacing: -0.02em; font-weight: 800;
+  color: var(--fg);
+}
+.reveal .slides section.layout-title h2 {
+  left: 118px; top: 690px; width: 960px;
+  font-size: 72px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.layout-title h2 .k-lime { color: var(--fill); }
+.reveal .slides section.layout-title > p:not(.meta) {
+  left: 118px; top: 790px; width: 960px;
+  font-size: 40px; line-height: 1.2; font-weight: 600; color: var(--fg-2);
+}
+.reveal .slides section.layout-title p.meta {
+  left: 70px; top: 895px; width: 1033px; height: 117px;
+  display: flex; align-items: center;
+  font-size: 40px; font-weight: 400; color: var(--fg-2);
+}
+.layout-title p.meta .m-date  { width: 323px; text-align: center; font-size: 36px; }
+.layout-title p.meta .m-spk   { padding-left: 33px; }

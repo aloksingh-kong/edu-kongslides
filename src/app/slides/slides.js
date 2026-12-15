@@ -88,7 +88,10 @@ function themeMermaidSource(el, source) {
   const frame =
     `<svg class="kong-frame" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">` +
     `<path d="M${f} 0V${H}M${fx} 0V${H}M0 ${f}H${W}M0 ${fyb}H${W}"/>` +
-    `<path class="cross" d="${[cr(f, f), cr(fx, f), cr(f, fyb), cr(fx, fyb)].join("")}"/></svg>` +
+    `<path class="cross" d="${[cr(f, f), cr(fx, f), cr(f, fyb), cr(fx, fyb)].join("")}"/>` +
+    `<path class="tl" d="M70 207H1103M70 649H1103M0 895H1103M1103 68V1012M393 895V1012M398 68V207"/>` +
+    `<path class="tl cross" d="${[cr(398, 68), cr(398, 207), cr(1103, 68), cr(1103, 207), cr(1103, 649), cr(70, 895), cr(393, 895), cr(1103, 895), cr(393, 1012), cr(1103, 1012)].join("")}"/></svg>` +
+    '<div class="kong-title-logo"><svg viewBox="0 0 153 137"><use href="#kong-logo"/></svg>Kong</div>' +
     '<div class="kong-footer"><span class="k-tag">AI CONNECTIVITY</span><span>© Kong Inc.</span><span class="k-conf">CONFIDENTIAL</span></div>';
 
   const chrome =
@@ -106,6 +109,17 @@ function themeMermaidSource(el, source) {
       s.classList.add(theme);
     }
     if (!s.hasAttribute("data-state")) s.setAttribute("data-state", theme);
+    if (s.classList.contains("layout-title")) {
+      const h2 = s.querySelector("h2");
+      if (h2 && !h2.querySelector(".k-lime")) {
+        h2.innerHTML = h2.textContent.trim().replace(/^(\S+)/, '<span class="k-lime">$1</span>');
+      }
+      const meta = s.querySelector("p.meta");
+      if (meta && !meta.querySelector(".m-date")) {
+        const [d, ...r] = meta.textContent.split("|");
+        meta.innerHTML = `<span class="m-date">${d.trim()}</span><span class="m-spk">${r.join("|").trim()}</span>`;
+      }
+    }
     if (!s.classList.contains("no-chrome")) s.insertAdjacentHTML("afterbegin", chrome);
   });
 })();

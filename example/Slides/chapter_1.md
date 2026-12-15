@@ -68,3 +68,15 @@ window.alert("test");
 ## Write a bold, compelling statement about what the next section will communicate.
 
 <!-- .slide: class="layout-section" -->
+
+
+
+# Presentation title
+
+## Kong Konnect
+
+The Unified API and AI Platform
+
+<p class="meta">JAN 2026 | Speaker Name</p>
+
+<!-- .slide: class="layout-title" -->
