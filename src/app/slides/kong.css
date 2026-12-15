@@ -544,7 +544,7 @@ html, body { background: var(--bg); }
 .reveal .progress   { height: 6px; color: var(--accent); background: transparent; }
 /* Light template has no nav arrows or progress bar (keyboard/touch navigation still works) */
 .reveal:has(section.theme-white.present) .controls,
-.reveal:has(section.theme-white.present) .progress { display: none; }
+.reveal:has(section.theme-white.present) .progress { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal .slides section, .reveal .fragment { transition: none !important; }

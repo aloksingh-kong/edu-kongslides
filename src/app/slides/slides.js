@@ -110,6 +110,11 @@ function themeMermaidSource(el, source) {
       s.classList.add(theme);
     }
     if (!s.hasAttribute("data-state")) s.setAttribute("data-state", theme);
+    // Existing decks mark chapter/section slides with class="page-title": give them the
+    // section look (statement panel over artwork) unless they pick a layout themselves.
+    if (s.classList.contains("page-title") && !/\blayout-/.test(s.className)) {
+      s.classList.add("layout-section");
+    }
     if (s.classList.contains("layout-title")) {
       const h2 = s.querySelector("h2");
       if (h2 && !h2.querySelector(".k-lime")) {
