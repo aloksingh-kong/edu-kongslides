@@ -122,20 +122,22 @@
 
 :root,
 .theme-white {
-  /* Kong light template (Google Slides "Kong [Theme] template slides 2026 [light]") */
-  --bg:         #DFE4DD;              /* sage */
-  --fg:         #454840;
-  --fg-2:       #555750;
-  --accent:     #454840;
-  --fill:       #DDFA63;              /* template lime */
-  --on-fill:    #1F211C;
-  --logo:       #1F211C;
-  --line:       #C4C9C4;
-  --cross:      #555750;
-  --line-strong:#9EA39D;
+  /* Kong light theme. Background from the Google Slides light template; text, lime,
+     grid and cross values match the konghq.com light tokens (--theme-heading,
+     --theme-primary-bg, --theme-border-grid, --theme-border-cross, --theme-border-rule). */
+  --bg:         #DFE4DD;              /* sage (template) */
+  --fg:         #001408;              /* konghq.com --theme-heading */
+  --fg-2:       #4A4D49;
+  --accent:     #001408;
+  --fill:       #CCFF00;              /* konghq.com --theme-primary-bg */
+  --on-fill:    #001408;
+  --logo:       #001408;
+  --line:       #B7BDB5;              /* konghq.com --theme-border-rule */
+  --cross:      #4B4E46;              /* konghq.com --theme-border-cross */
+  --line-strong:#AEB5A7;              /* konghq.com --theme-border-grid */
   --card:       rgba(245, 246, 245, .72);
-  --conn:       rgba(69, 72, 64, .55);
-  --dot:        #454840;
+  --conn:       rgba(0, 20, 8, .55);
+  --dot:        #001408;
   --code-bg:    var(--kong-navy);
   --glow:       none;
   --pad-top:    150px;
