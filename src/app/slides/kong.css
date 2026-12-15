@@ -649,7 +649,7 @@ html, body { background: var(--bg); }
    ## A bold statement ...
    Statement sits in a translucent panel centered over the artwork. Add .lime for the
    solid-lime variant (template 33), or .open for the label-over-artwork style (slide 15).
-   Replace assets/section-art.svg with the template's 3D render to match exactly.
+   Replace assets/section-art.png with the template's 3D render to match exactly.
    ------------------------------------------------------------------------ */
 .reveal .slides section.layout-section {
   padding: 0;
@@ -659,7 +659,7 @@ html, body { background: var(--bg); }
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 68px;
-  background: url("./assets/section-art.svg") center / cover no-repeat;
+  background: url("./assets/section-art.png") center / cover no-repeat, #D9DDD6;
   z-index: 0;
 }
 .reveal .slides section.layout-section.lime::before { background: var(--fill); }
@@ -689,7 +689,7 @@ html, body { background: var(--bg); }
    <!-- .slide: class="layout-section.open" -->
    #### SECTION TITLE          (small uppercase label)
    ## A bold statement ...     (large statement)
-   Artwork fills the frame; replace assets/section-art.svg with the template's
+   Artwork fills the frame; replace assets/section-art.png with the template's
    3D render to match exactly. Add .lime for the solid-lime variant (template 33).
    ------------------------------------------------------------------------ */
 .reveal .slides section.layout-section.open {
@@ -700,7 +700,7 @@ html, body { background: var(--bg); }
   content: "";
   position: absolute;
   top: 68px; left: 68px; right: 67px; bottom: 68px;
-  background: url("./assets/section-art.svg") center / cover no-repeat;
+  background: url("./assets/section-art.png") center / cover no-repeat, #D9DDD6;
   z-index: 0;
 }
 .reveal .slides section.layout-section.open.lime::before { background: var(--fill); }
@@ -780,7 +780,7 @@ html, body { background: var(--bg); }
    ## Kong Konnect                     (first word is tinted lime)
    The Unified API and AI Platform     (first paragraph = tagline)
    <p class="meta">JAN 2026 | Speaker Name</p>   (date | speaker)
-   Replace assets/title-art.svg with the template's 3D render to match exactly.
+   Replace assets/title-art.png with the template's 3D render to match exactly.
    ------------------------------------------------------------------------ */
 .kong-title-logo, .kong-frame .tl { display: none; }
 .reveal .slides section.layout-title {
@@ -791,7 +791,7 @@ html, body { background: var(--bg); }
   content: "";
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 68px;
-  background: url("./assets/title-art.svg") center / cover no-repeat;
+  background: url("./assets/title-art.png") center / cover no-repeat, #D9DDD6;
   z-index: 0;
 }
 .reveal .slides section.layout-title::after {       /* translucent title panel */
