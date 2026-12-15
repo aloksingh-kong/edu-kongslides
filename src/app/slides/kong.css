@@ -631,3 +631,42 @@ html, body { background: var(--bg); }
 
 .theme-white.slides section, .theme-white .hl { color: inherit; }
 .reveal .slides section.theme-white ul li::marker { color: var(--fill); }
+
+
+/* SECTION LAYOUT (template slide 15) ---------------------------------------
+   <!-- .slide: class="layout-section" -->
+   #### SECTION TITLE          (small uppercase label)
+   ## A bold statement ...     (large statement)
+   Artwork fills the frame; replace assets/section-art.svg with the template's
+   3D render to match exactly. Add .lime for the solid-lime variant (template 33).
+   ------------------------------------------------------------------------ */
+.reveal .slides section.layout-section {
+  justify-content: flex-start;
+  padding: 150px 144px var(--pad-bot);
+}
+.reveal .slides section.layout-section::before {
+  content: "";
+  position: absolute;
+  top: 68px; left: 68px; right: 67px; bottom: 68px;
+  background: url("./assets/section-art.svg") center / cover no-repeat;
+  z-index: 0;
+}
+.reveal .slides section.layout-section.lime::before { background: var(--fill); }
+.reveal .slides section.layout-section > * { position: relative; z-index: 1; }
+.reveal .slides section.layout-section .kong-chrome { position: absolute; z-index: 1; }
+.reveal .slides section.layout-section h4 {
+  font-size: 32px;
+  letter-spacing: .02em;
+  margin: 0 0 28px;
+  color: var(--fg-2);
+}
+.reveal .slides section.layout-section h1,
+.reveal .slides section.layout-section h2 {
+  font-size: 100px;
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0;
+  max-width: 1560px;
+  color: var(--fg);
+}
