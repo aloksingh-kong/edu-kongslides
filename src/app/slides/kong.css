@@ -602,6 +602,29 @@ html, body { background: var(--bg); }
 }
 .theme-white .kong-footer .k-tag { padding-right: 30px; margin-right: 30px; border-right: 1.5px solid var(--line-strong); height: 100%; display: flex; align-items: center; }
 .theme-white .kong-footer .k-conf { margin-left: auto; }
+.theme-white .kong-footer .k-tag { color: var(--kong-navy); }
+.reveal .slides section.theme-white footer.copyright,
+.reveal .slides section.theme-white footer.version { display: none; }
+/* Slide number sits in the footer bar, right of the frame line, like the template */
+.reveal .slides section.theme-white footer.slide-number {
+  position: absolute;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  width: 67px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: var(--fg);
+  z-index: 1;
+}
 .kong-footer .k-slide-gap { width: 0; }
 
 .theme-white.slides section, .theme-white .hl { color: inherit; }
