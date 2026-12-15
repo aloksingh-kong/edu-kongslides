@@ -20,7 +20,7 @@ document.querySelectorAll('pre code.language-shell').forEach((block) => {
   }
 });
 
-// Mermaid is themed per slide, at render time. Dark slides (theme-dark, the default)
+// Mermaid is themed per slide, at render time. Dark slides (theme-dark)
 // get a light edge/arrow palette so connectors stay visible on the navy background;
 // light slides keep Mermaid's default look untouched. The slide markdown is never
 // modified: the choice is made here and passed to Mermaid as an init directive on the
@@ -57,9 +57,9 @@ function isDarkSlide(el) {
   const cls = section ? section.className : "";
   if (/theme-dark/.test(cls)) return true;
   if (/theme-(electric|bay|white)/.test(cls)) return false;
-  // No theme class: judge by the --bg the slide would get (the stylesheet default is dark).
+  // No theme class: judge by the --bg the slide would get (the stylesheet default is light).
   const bg = getComputedStyle(section || el).getPropertyValue("--bg");
-  return bg ? luminance(bg) < 0.4 : true;
+  return bg ? luminance(bg) < 0.4 : false;
 }
 
 function themeMermaidSource(el, source) {
@@ -92,7 +92,7 @@ function themeMermaidSource(el, source) {
     if (s.querySelector("section")) return; // vertical stack parent
     let theme = (s.className.match(/theme-(dark|electric|bay|white)/) || [])[0];
     if (!theme) {
-      theme = "theme-dark";
+      theme = "theme-white";
       s.classList.add(theme);
     }
     if (!s.hasAttribute("data-state")) s.setAttribute("data-state", theme);

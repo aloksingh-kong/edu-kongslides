@@ -64,10 +64,9 @@
 /* 2. THEMES -------------------------------------------------------------
    Applied to <section class="theme-*"> and mirrored on .slide-background
    and <html> (through data-state), so slide, background and reveal UI
-   all switch together. Dark is the default.
+   all switch together. White (light) is the default.
    ------------------------------------------------------------------------ */
-:root,
-.theme-dark {
+ .theme-dark {
   --bg:         var(--kong-navy);
   --fg:         var(--kong-white);
   --fg-2:       var(--kong-bay);
@@ -121,6 +120,7 @@
   --glow:       none;
 }
 
+:root,
 .theme-white {
   --bg:         var(--kong-white);
   --fg:         var(--kong-navy);
