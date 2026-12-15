@@ -634,7 +634,13 @@ html, body { background: var(--bg); }
 .kong-footer .k-slide-gap { width: 0; }
 
 .theme-white.slides section, .theme-white .hl { color: inherit; }
-.reveal .slides section.theme-white ul li::marker { color: var(--fill); }
+/* Light theme bullets: round, olive-gray (--fg-2), as in the Kong light template */
+.theme-white ul li::before {
+  background: var(--fg-2);
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+}
 
 
 /* SECTION LAYOUT (template slide 15) ---------------------------------------
