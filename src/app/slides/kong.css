@@ -122,21 +122,23 @@
 
 :root,
 .theme-white {
-  --bg:         var(--kong-white);
-  --fg:         var(--kong-navy);
-  --fg-2:       var(--g600);
-  --accent:     var(--kong-navy);
-  --fill:       var(--kong-navy);
-  --on-fill:    var(--kong-lime);
-  --logo:       var(--g500);          /* per guideline: gray lockup on White */
-  --line:       #AEB5A7;
-  --cross:      #4B4E46;
-  --line-strong:var(--g500);
-  --card:       var(--g50);
-  --conn:       rgba(0, 20, 8, .55);
-  --dot:        var(--kong-navy);
+  /* Kong light template (Google Slides "Kong [Theme] template slides 2026 [light]") */
+  --bg:         #DFE4DD;              /* sage */
+  --fg:         #454840;
+  --fg-2:       #555750;
+  --accent:     #454840;
+  --fill:       #DDFA63;              /* template lime */
+  --on-fill:    #1F211C;
+  --logo:       #1F211C;
+  --line:       #C4C9C4;
+  --cross:      #555750;
+  --line-strong:#9EA39D;
+  --card:       rgba(245, 246, 245, .72);
+  --conn:       rgba(69, 72, 64, .55);
+  --dot:        #454840;
   --code-bg:    var(--kong-navy);
   --glow:       none;
+  --pad-top:    150px;
 }
 
 
@@ -550,3 +552,57 @@ html, body { background: var(--bg); }
    restyled here. Scoped to .theme-dark; light slides keep Mermaid's default.
    ------------------------------------------------------------------------ */
 .theme-dark .mermaid svg line[id^="actor"] { stroke: #c8d0c8 !important; }
+
+
+/* LIGHT TEMPLATE CHROME --------------------------------------------------
+   Frame lines + crosses, and the footer bar (lime logo block, AI CONNECTIVITY,
+   (c) Kong Inc., CONFIDENTIAL, slide number) from the light Google Slides template.
+   Only on .theme-white slides; dark/electric/bay keep the blueprint grid.
+   ------------------------------------------------------------------------ */
+.kong-frame, .kong-footer { display: none; }
+.theme-white .kong-marks { display: none; }
+.reveal .slide-background.theme-white { background-image: none; }
+
+.theme-white .kong-frame {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--line-strong);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.theme-white .kong-frame .cross { color: var(--cross); stroke-width: 2; }
+
+.theme-white .kong-logo {
+  top: auto;
+  bottom: 0;
+  left: 69px;
+  width: 96px;
+  height: 68px;
+  padding: 18px 26px;
+  box-sizing: border-box;
+  background: var(--fill);
+  color: var(--logo);
+}
+.theme-white .kong-footer {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 184px;
+  right: 120px;
+  bottom: 0;
+  height: 68px;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--fg);
+}
+.theme-white .kong-footer .k-tag { padding-right: 30px; margin-right: 30px; border-right: 1.5px solid var(--line-strong); height: 100%; display: flex; align-items: center; }
+.theme-white .kong-footer .k-conf { margin-left: auto; }
+.kong-footer .k-slide-gap { width: 0; }
+
+.theme-white.slides section, .theme-white .hl { color: inherit; }
+.reveal .slides section.theme-white ul li::marker { color: var(--fill); }

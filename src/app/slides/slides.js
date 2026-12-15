@@ -82,10 +82,20 @@ function themeMermaidSource(el, source) {
     `M${W / 2 - 14} ${H - m}H${W / 2 + 14}M${W / 2} ${H - m}V${H - m - 24}`,
     tSide(m, H / 2, 1), tSide(W - m, H / 2, -1),
   ].join("");
+  // Light-template frame (lines + crosses at a 67px inset) and footer text.
+  const f = 67, fx = W - f, fyb = H - f - 1;
+  const cr = (x, y) => `M${x - 12} ${y}H${x + 12}M${x} ${y - 12}V${y + 12}`;
+  const frame =
+    `<svg class="kong-frame" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">` +
+    `<path d="M${f} 0V${H}M${fx} 0V${H}M0 ${f}H${W}M0 ${fyb}H${W}"/>` +
+    `<path class="cross" d="${[cr(f, f), cr(fx, f), cr(f, fyb), cr(fx, fyb)].join("")}"/></svg>` +
+    '<div class="kong-footer"><span class="k-tag">AI CONNECTIVITY</span><span>© Kong Inc.</span><span class="k-conf">CONFIDENTIAL</span></div>';
+
   const chrome =
     '<div class="kong-chrome" aria-hidden="true">' +
     '<svg class="kong-logo"><use href="#kong-logo"/></svg>' +
     `<svg class="kong-marks" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${marks}"/></svg>` +
+    frame +
     "</div>";
 
   document.querySelectorAll(".reveal .slides section").forEach((s) => {
