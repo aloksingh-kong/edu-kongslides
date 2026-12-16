@@ -122,12 +122,7 @@ function themeMermaidSource(el, source) {
       else if (s.classList.contains("page-title")) s.classList.add("layout-section");
     }
     if (s.classList.contains("layout-title")) {
-      // Long bare titles step down in size; the panel only grows to hold a subhead/tagline if present.
-      const t = s.querySelector("h1");
-      const n = t ? t.textContent.trim().length : 0;
-      if (n > 40) s.classList.add("title-sm");
-      else if (n > 22) s.classList.add("title-md");
-      if (s.querySelector("h2, p")) s.classList.add("has-sub");
+      // Panel height and title font size are fixed in CSS, whatever the title length.
       const h2 = s.querySelector("h2");
       if (h2 && !h2.querySelector(".k-lime")) {
         h2.innerHTML = h2.textContent.trim().replace(/^(\S+)/, '<span class="k-lime">$1</span>');
