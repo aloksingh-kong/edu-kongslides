@@ -102,6 +102,9 @@ function themeMermaidSource(el, source) {
     frame +
     "</div>";
 
+  const leaves = [...document.querySelectorAll(".reveal .slides section")].filter((x) => !x.querySelector("section"));
+  const firstSlide = leaves[0];
+  const lastSlide = leaves[leaves.length - 1];
   document.querySelectorAll(".reveal .slides section").forEach((s) => {
     if (s.querySelector("section")) return; // vertical stack parent
     let theme = (s.className.match(/theme-(dark|electric|bay|white)/) || [])[0];
@@ -110,12 +113,21 @@ function themeMermaidSource(el, source) {
       s.classList.add(theme);
     }
     if (!s.hasAttribute("data-state")) s.setAttribute("data-state", theme);
-    // Existing decks mark chapter/section slides with class="page-title": give them the
-    // section look (statement panel over artwork) unless they pick a layout themselves.
-    if (s.classList.contains("page-title") && !/\blayout-/.test(s.className)) {
-      s.classList.add("layout-section");
+    // Position decides the bookends: the first slide is always the title slide (3D spiral art)
+    // and the last is always the thank-you slide (3D torus), unless the slide names its own
+    // layout-*. Other chapter slides marked class="page-title" get the section look.
+    if (!/\blayout-/.test(s.className)) {
+      if (s === firstSlide) s.classList.add("layout-title");
+      else if (s === lastSlide) s.classList.add("layout-thanks");
+      else if (s.classList.contains("page-title")) s.classList.add("layout-section");
     }
     if (s.classList.contains("layout-title")) {
+      // Long bare titles step down in size; the panel only grows to hold a subhead/tagline if present.
+      const t = s.querySelector("h1");
+      const n = t ? t.textContent.trim().length : 0;
+      if (n > 40) s.classList.add("title-sm");
+      else if (n > 22) s.classList.add("title-md");
+      if (s.querySelector("h2, p")) s.classList.add("has-sub");
       const h2 = s.querySelector("h2");
       if (h2 && !h2.querySelector(".k-lime")) {
         h2.innerHTML = h2.textContent.trim().replace(/^(\S+)/, '<span class="k-lime">$1</span>');
